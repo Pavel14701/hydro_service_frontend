@@ -1,0 +1,47 @@
+<div class="w-full">
+  <div class="grid place-items-center w-full">
+    @for (card of cards; track $index) {
+      <div
+        class="grid col-start-1 row-start-1 transition-opacity duration-1000"
+        [class.opacity-100]="$index === currentIndex"
+        [class.opacity-0]="$index !== currentIndex"
+        [class.pointer-events-auto]="$index === currentIndex"
+        [class.pointer-events-none]="$index !== currentIndex"
+      >
+        <!-- Карточка -->
+        <div
+          class="bg-white w-full rounded-xl shadow-sm flex transition-transform duration-300 ease-in-out hover:scale-[1.03] hover:shadow-lg"
+        >
+          <!-- Левая часть: текст -->
+          <div class="basis-1/3 flex flex-col justify-between text-left py-14 px-10">
+            <h2 class="text-xl font-bold text-blue-800 mb-2">{{ card.title }}</h2>
+            <p class="text-slate-600">{{ card.text }}</p>
+            <button
+              class="mt-8 inline-block bg-yellow-400 text-blue-900 font-bold px-8 py-4 rounded-lg shadow-lg hover:bg-yellow-300 transition-transform hover:scale-105"
+            >
+              Подробнее
+            </button>
+            <!-- Лоадер -->
+            <div class="w-[130px] h-[10px] bg-black/20 relative overflow-hidden rounded-[30px] mt-6">
+              <div
+                class="absolute top-0 left-0 h-full bg-violet-600 transition-all duration-[7000ms]"
+                [style.width]="$index === currentIndex ? '100%' : '0%'"
+              ></div>
+            </div>
+          </div>
+
+
+
+          <!-- Правая часть: картинка -->
+          <div class="basis-2/3 flex items-center justify-center p-6 overflow-hidden">
+            <img
+              [src]="card.image"
+              alt="{{ card.title }}"
+              class="max-w-full max-h-full object-contain transition-transform duration-300 ease-in-out"
+            />
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
