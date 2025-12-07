@@ -1,11 +1,16 @@
 import { Component } from '@angular/core';
 import { GalleryComponent } from './gallery.component';
+import { MapSwitchComponent } from './map-switch.component'
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [GalleryComponent],
+  imports: [
+    GalleryComponent,
+    MapSwitchComponent
+  ],
   templateUrl: './home.html',
   styleUrls: ['./home.css']
 })
-export class HomeComponent {}
+export class HomeComponent {
+}

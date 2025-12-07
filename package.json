@@ -6,7 +6,9 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "images:webp": "node scripts/webpConvertImages.js",
+    "images:avif": "node scripts/avifConvertImages.js"
   },
   "prettier": {
     "printWidth": 100,
@@ -40,6 +42,7 @@
     "autoprefixer": "^10.4.22",
     "jsdom": "^27.1.0",
     "postcss": "^8.5.6",
+    "sharp": "^0.34.5",
     "tailwindcss": "^3.4.18",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"
